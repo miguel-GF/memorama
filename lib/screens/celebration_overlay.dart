@@ -52,12 +52,12 @@ class _CelebrationOverlayState extends State<CelebrationOverlay> {
                   Text(widget.pair.emoji, style: const TextStyle(fontSize: 96)),
                   const SizedBox(height: 16),
                   _LanguageBubble(
-                    language: 'ES',
+                    language: 'Español',
                     name: widget.pair.spanishName,
                   ),
                   const SizedBox(height: 12),
                   _LanguageBubble(
-                    language: 'EN',
+                    language: 'Inglés',
                     name: widget.pair.englishName,
                   ),
                 ],
@@ -92,7 +92,10 @@ class _LanguageBubble extends StatelessWidget {
             children: [
               Text(
                 language,
-                style: const TextStyle(fontWeight: FontWeight.w800),
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(width: 10),
               Text(
