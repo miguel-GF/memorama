@@ -8,11 +8,13 @@ import 'package:memo_granja/models/card_pair.dart';
 import 'package:memo_granja/models/game_state.dart';
 import 'package:memo_granja/repositories/progress_repository.dart';
 import 'package:memo_granja/screens/celebration_overlay.dart';
+import 'package:memo_granja/services/audio_service.dart';
 import 'package:memo_granja/widgets/memory_card_tile.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({
     required this.pairs,
+    this.audioService,
     this.packId = 'farm',
     this.progressRepository,
     this.random,
@@ -20,6 +22,7 @@ class GameScreen extends StatefulWidget {
   });
 
   final List<CardPair> pairs;
+  final CelebrationAudioService? audioService;
   final String packId;
   final ProgressRepository? progressRepository;
   final Random? random;
@@ -73,7 +76,10 @@ class _GameScreenState extends State<GameScreen> {
           );
         },
         pageBuilder: (context, animation, secondaryAnimation) {
-          return CelebrationOverlay(pair: resolution.pair);
+          return CelebrationOverlay(
+            pair: resolution.pair,
+            audioService: widget.audioService,
+          );
         },
       );
       if (!mounted) return;

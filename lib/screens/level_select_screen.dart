@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:memo_granja/models/card_pack.dart';
 import 'package:memo_granja/repositories/pack_repository.dart';
 import 'package:memo_granja/screens/game_screen.dart';
+import 'package:memo_granja/services/audio_service.dart';
 
 class LevelSelectScreen extends StatefulWidget {
   const LevelSelectScreen({
     super.key,
+    this.audioService,
     this.repository = const PackRepository(),
   });
 
+  final CelebrationAudioService? audioService;
   final PackRepository repository;
 
   @override
@@ -70,6 +73,7 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                         Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => GameScreen(
+                              audioService: widget.audioService,
                               packId: farmPack.id,
                               pairs: farmPack.pairs.take(pairCount).toList(),
                             ),

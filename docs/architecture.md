@@ -57,6 +57,11 @@ ID. `full_access_lifetime` concede todos los paquetes; un producto
 `pack_<packId>` concede únicamente su paquete. `LocalBackupService` serializa
 progreso y nunca serializa derechos de compra.
 
+`CelebrationAudioService` recibe solo IDs semánticos y textos con código de
+idioma. El panel intenta un sonido de animal al abrir y expone repeticiones
+separadas; si no hay reproductor o clips disponibles, los controles quedan
+deshabilitados y muestran `Audio próximamente`.
+
 ### `lib/screens` y `lib/widgets`
 
 Las pantallas coordinan flujos y efectos temporales. Los widgets representan

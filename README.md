@@ -107,6 +107,7 @@ docs/               decisiones, análisis y contratos técnicos
 lib/app/            composición y tema global
 lib/models/         modelos y reglas del dominio
 lib/repositories/   acceso a catálogos y futuras fuentes locales
+lib/services/       límites de audio, compras y respaldo
 lib/screens/        pantallas y flujos
 lib/widgets/        componentes visuales reutilizables
 test/               pruebas que reflejan la estructura de lib/

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:memo_granja/app/app_theme.dart';
 import 'package:memo_granja/models/card_pair.dart';
 import 'package:memo_granja/screens/celebration_overlay.dart';
+import 'package:memo_granja/services/audio_service.dart';
 
 void main() {
   testWidgets('shows complete language names in compact labels', (
@@ -35,4 +36,73 @@ void main() {
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
+
+  testWidgets('repeats each audio cue through the injected service', (
+    tester,
+  ) async {
+    final audio = _RecordingAudioService();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: CelebrationOverlay(
+            pair: const CardPair(
+              id: 'cow',
+              emoji: '🐄',
+              spanishName: 'Vaca',
+              englishName: 'Cow',
+            ),
+            audioService: audio,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -400),
+    );
+    await tester.pump();
+
+    await tester.tap(find.text('Escuchar Español'));
+    await tester.pump();
+    await tester.tap(find.text('Escuchar Español'));
+    await tester.pump();
+    await tester.tap(find.text('Escuchar Inglés'));
+    await tester.pump();
+
+    expect(audio.events, contains('animal:cow'));
+    expect(
+      audio.events.where((event) => event == 'word:es-ES:Vaca'),
+      hasLength(2),
+    );
+    expect(audio.events, contains('word:en-US:Cow'));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+}
+
+class _RecordingAudioService implements CelebrationAudioService {
+  final events = <String>[];
+
+  @override
+  bool get isAvailable => true;
+
+  @override
+  Future<void> playAnimalSound(String animalId) async {
+    events.add('animal:$animalId');
+  }
+
+  @override
+  Future<void> speakWord({
+    required String languageCode,
+    required String text,
+  }) async {
+    events.add('word:$languageCode:$text');
+  }
+
+  @override
+  Future<void> stop() async {
+    events.add('stop');
+  }
 }

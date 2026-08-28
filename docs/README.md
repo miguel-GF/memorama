@@ -37,7 +37,7 @@ no elijas silenciosamente el texto que facilite el cambio.
 | Núcleo de juego | Máquina pura + controller + pruebas widget; falta ciclo de vida en dispositivo |
 | Animación/celebración | Prototipo visual |
 | Sistema visual/sensorial | Tokens y movimiento reducido iniciales; falta validación |
-| Audio | Pendiente |
+| Audio | Contrato y controles preparados; clips/reproductor pendientes |
 | Avatar global | Especificado; implementación pendiente |
 | Perfiles/progreso | Progreso de niveles local; perfiles pendientes |
 | Gate parental/IAP | Gate y servicio de compra única implementados; Play pendiente |

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:memo_granja/screens/adult_zone_screen.dart';
 import 'package:memo_granja/screens/level_select_screen.dart';
+import 'package:memo_granja/services/audio_service.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({this.audioService, super.key});
+
+  final CelebrationAudioService? audioService;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +36,9 @@ class HomeScreen extends StatelessWidget {
                         onPressed: () {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
-                              builder: (_) => const LevelSelectScreen(),
+                              builder: (_) => LevelSelectScreen(
+                                audioService: audioService,
+                              ),
                             ),
                           );
                         },
