@@ -28,6 +28,10 @@ void main() {
     expect(find.text('Inglés'), findsOneWidget);
     expect(find.text('ES'), findsNothing);
     expect(find.text('EN'), findsNothing);
+    expect(find.byTooltip('Cerrar'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('Español'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
   });

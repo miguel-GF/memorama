@@ -61,7 +61,8 @@ class _GameScreenState extends State<GameScreen> {
       final reduceMotion = MediaQuery.of(context).disableAnimations;
       await showGeneralDialog<void>(
         context: context,
-        barrierDismissible: false,
+        barrierDismissible: true,
+        barrierLabel: 'Cerrar celebración',
         barrierColor: Colors.black38,
         transitionDuration:
             reduceMotion ? AppMotion.reduced : AppMotion.overlayEntrance,

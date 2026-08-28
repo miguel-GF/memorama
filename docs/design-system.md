@@ -39,7 +39,8 @@ perfil aunque dos colores se perciban iguales.
 
 - Máximo un botón primario y un elemento animado protagonista por pantalla.
 - Nada parpadea. Nunca alternar luminosidad más de tres veces por segundo.
-- Celebraciones duran 1.5–2.5 s y luego se detienen por completo.
+- La animación visual de la celebración dura 1.5–2.5 s; si el panel ofrece
+  audio repetible, permanece abierto hasta que el niño lo cierre.
 - No usar confeti infinito, vibración repetida ni zoom de toda la pantalla.
 - Solo una voz o SFX informativo a la vez; la música, si se aprueba, baja durante
   voz y puede silenciarse con un toque.

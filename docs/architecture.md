@@ -71,7 +71,8 @@ contraste, semántica y ausencia de caminos accidentales hacia contenido adulto.
 4. El motor avanza por `idle`, `oneRevealed`, `resolving`, `celebrating` y
    `complete`; durante las tres últimas no acepta nuevas cartas.
 5. Tras la pausa visual, las cartas se marcan como pareja o vuelven a ocultarse.
-6. Una coincidencia abre la celebración ES/EN y luego se confirma su final.
+6. Una coincidencia abre la celebración ES/EN; permanece hasta que el niño usa
+   Cerrar (X o barrera) y luego se confirma su final.
 7. Cuando todas están emparejadas, se muestra el final y se vuelve a nivel.
 
 ## Invariantes

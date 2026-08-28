@@ -78,6 +78,8 @@ puede revelar una tercera carta ni duplicar un final.
 - Sustituir colores literales de las pantallas por tokens semánticos.
 - Mantener un solo foco primario por pantalla.
 - Evitar flashes, fondos saturados, partículas continuas y audio simultáneo.
+- La celebración debe poder cerrarse con una X o tocando fuera; no depender de
+  un temporizador que corte la exploración del niño.
 - Respetar `MediaQuery.disableAnimations`; ofrecer «movimiento reducido» en zona
   adulta cuando existan ajustes.
 - Validar contraste programáticamente y también en dispositivo económico.
@@ -94,6 +96,9 @@ solo de color, lectura o animación.
 - Elegir plugin tras un spike comparando latencia, precarga, mezcla, licencia,
   tamaño y soporte Fire OS.
 - Implementar cola: voz 1 → pausa breve → voz 2; nunca superponer nombres.
+- Al abrir una coincidencia, reproducir como máximo un clip breve del animal;
+  ofrecer botones separados para repetir el nombre en español o inglés y
+  permitir cualquier número de repeticiones hasta cerrar el panel.
 - Hacer las dos burbujas tocables para repetir un idioma concreto.
 - Añadir mute inmediato y conservarlo localmente.
 - Cancelar audio al salir, cambiar perfil o iniciar otra celebración.

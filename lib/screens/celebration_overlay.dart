@@ -1,36 +1,11 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:memo_granja/app/app_theme.dart';
 import 'package:memo_granja/models/card_pair.dart';
 
-class CelebrationOverlay extends StatefulWidget {
+class CelebrationOverlay extends StatelessWidget {
   const CelebrationOverlay({required this.pair, super.key});
 
   final CardPair pair;
-
-  @override
-  State<CelebrationOverlay> createState() => _CelebrationOverlayState();
-}
-
-class _CelebrationOverlayState extends State<CelebrationOverlay> {
-  Timer? _closeTimer;
-
-  @override
-  void initState() {
-    super.initState();
-    _closeTimer = Timer(AppMotion.celebration, _close);
-  }
-
-  @override
-  void dispose() {
-    _closeTimer?.cancel();
-    super.dispose();
-  }
-
-  void _close() {
-    if (mounted) Navigator.of(context).pop();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,19 +22,29 @@ class _CelebrationOverlayState extends State<CelebrationOverlay> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  Align(
+                    alignment: AlignmentDirectional.topEnd,
+                    child: Semantics(
+                      button: true,
+                      label: 'Cerrar celebración',
+                      child: IconButton(
+                        constraints: const BoxConstraints(
+                          minWidth: 56,
+                          minHeight: 56,
+                        ),
+                        tooltip: 'Cerrar',
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.close),
+                      ),
+                    ),
+                  ),
                   const Text('✦  ⭐  ✦', style: TextStyle(fontSize: 32)),
                   const SizedBox(height: 12),
-                  Text(widget.pair.emoji, style: const TextStyle(fontSize: 96)),
+                  Text(pair.emoji, style: const TextStyle(fontSize: 96)),
                   const SizedBox(height: 16),
-                  _LanguageBubble(
-                    language: 'Español',
-                    name: widget.pair.spanishName,
-                  ),
+                  _LanguageBubble(language: 'Español', name: pair.spanishName),
                   const SizedBox(height: 12),
-                  _LanguageBubble(
-                    language: 'Inglés',
-                    name: widget.pair.englishName,
-                  ),
+                  _LanguageBubble(language: 'Inglés', name: pair.englishName),
                 ],
               ),
             ),
