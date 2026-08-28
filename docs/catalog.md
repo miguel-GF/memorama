@@ -68,6 +68,7 @@ explícitas, por ejemplo:
 
 ```text
 assets/images/packs/farm/cow.webp
+assets/audio/animals/cow.mp3
 assets/audio/es/cow.mp3
 assets/audio/en/cow.mp3
 ```
@@ -75,7 +76,8 @@ assets/audio/en/cow.mp3
 Antes de ampliar el JSON se debe definir y probar:
 
 - formatos y tamaños máximos;
-- volumen normalizado y ausencia de silencios largos;
+- tres clips por concepto (sonido animal, palabra ES y palabra EN), con volumen
+  normalizado y ausencia de silencios largos;
 - comportamiento cuando falta un recurso;
 - precarga para evitar latencia en dispositivos económicos;
 - archivo de atribución/licencia fuera del bundle cuando corresponda.

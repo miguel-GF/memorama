@@ -92,7 +92,8 @@ solo de color, lectura o animación.
 
 **Objetivo:** convertir cada acierto en repetición pedagógica ES/EN.
 
-- Aprobar 12 clips ES, 12 EN, instrucciones y SFX con licencia registrada.
+- Aprobar 12 sonidos animales, 12 clips ES, 12 EN, instrucciones y SFX con
+  licencia registrada.
 - Elegir plugin tras un spike comparando latencia, precarga, mezcla, licencia,
   tamaño y soporte Fire OS.
 - Implementar cola: voz 1 → pausa breve → voz 2; nunca superponer nombres.
