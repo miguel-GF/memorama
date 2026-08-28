@@ -302,8 +302,7 @@ class _PurchasePanelState extends State<_PurchasePanel> {
       animation: widget.service,
       builder: (context, child) {
         final service = widget.service;
-        final busy =
-            service.state == PurchaseState.loading ||
+        final busy = service.state == PurchaseState.loading ||
             service.state == PurchaseState.pending;
         if (service.hasAccess) {
           return Card(

@@ -3,20 +3,20 @@ enum StoreProductKind { lifetime, contentPack }
 /// Stable product metadata owned by the app, not by localized store copy.
 class StoreProduct {
   const StoreProduct({required this.productId, required this.kind, this.packId})
-    : assert(
-        (kind == StoreProductKind.lifetime && packId == null) ||
-            (kind == StoreProductKind.contentPack && packId != null),
-      );
+      : assert(
+          (kind == StoreProductKind.lifetime && packId == null) ||
+              (kind == StoreProductKind.contentPack && packId != null),
+        );
 
   const StoreProduct.lifetime()
-    : productId = lifetimeProductId,
-      kind = StoreProductKind.lifetime,
-      packId = null;
+      : productId = lifetimeProductId,
+        kind = StoreProductKind.lifetime,
+        packId = null;
 
   const StoreProduct.pack({required String productId, required String packId})
-    : productId = productId,
-      kind = StoreProductKind.contentPack,
-      packId = packId;
+      : productId = productId,
+        kind = StoreProductKind.contentPack,
+        packId = packId;
 
   final String productId;
   final StoreProductKind kind;
@@ -35,7 +35,7 @@ class StoreCatalog {
   const StoreCatalog({required this.products});
 
   const StoreCatalog.defaultCatalog()
-    : products = const [StoreProduct.lifetime()];
+      : products = const [StoreProduct.lifetime()];
 
   final List<StoreProduct> products;
 
@@ -54,9 +54,9 @@ class StoreCatalog {
 
 class EntitlementSnapshot {
   EntitlementSnapshot(Iterable<String> productIds)
-    : productIds = Set.unmodifiable(
-        productIds.where((productId) => productId.trim().isNotEmpty),
-      );
+      : productIds = Set.unmodifiable(
+          productIds.where((productId) => productId.trim().isNotEmpty),
+        );
 
   final Set<String> productIds;
 
