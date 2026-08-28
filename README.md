@@ -7,7 +7,8 @@ dispositivo; la red se reservará para compras gestionadas por la tienda y para
 actualizaciones de la aplicación.
 
 > **Estado:** prototipo Flutter en desarrollo. La experiencia visual usa emoji
-> como arte temporal y todavía no incorpora audio, perfiles ni compras reales
+> como arte temporal y solo incorpora un sonido animal de prueba; todavía no
+> incluye el catálogo de audio final, perfiles ni compras reales
 > configuradas en Play. No es una versión publicable.
 
 ## Qué funciona hoy
@@ -25,7 +26,8 @@ actualizaciones de la aplicación.
 
 ## Qué no funciona todavía
 
-- Audio e imágenes finales.
+- Audio e imágenes finales (solo hay un clip de vaca para la prueba; consulta
+  [`docs/audio-assets.md`](docs/audio-assets.md)).
 - Perfiles, estrellas y avatares.
 - Productos por paquete y configuración/validación real en Google Play.
 - Proyecto Android generado por el bootstrap; falta validar ejecución en un

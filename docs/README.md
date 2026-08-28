@@ -7,6 +7,7 @@
 | [`../README.md`](../README.md) | Setup, comandos y estado actual | Vigente |
 | [`architecture.md`](architecture.md) | Límites, dependencias y flujo técnico | Vigente |
 | [`catalog.md`](catalog.md) | Contrato de `packs.json` y assets | Vigente |
+| [`audio-assets.md`](audio-assets.md) | Procedencia del clip de audio de prueba | Vigente |
 | [`plan-v1.md`](plan-v1.md) | Fases, gates, bloqueos y próximas tareas | Vigente |
 | [`design-system.md`](design-system.md) | Paleta y reglas sensoriales/accesibles | Vigente |
 | [`avatar-system.md`](avatar-system.md) | Avatar por capas, color y accesorio | Vigente |

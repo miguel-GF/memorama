@@ -85,6 +85,35 @@ void main() {
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
+
+  testWidgets('partial audio keeps only the bundled animal control enabled', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: CelebrationOverlay(
+            pair: const CardPair(
+              id: 'cow',
+              emoji: 'cow',
+              spanishName: 'Vaca',
+              englishName: 'Cow',
+            ),
+            audioService: _AnimalOnlyAudioService(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final buttons = tester.widgetList<FilledButton>(find.byType(FilledButton));
+    expect(buttons.elementAt(0).onPressed, isNotNull);
+    expect(buttons.elementAt(1).onPressed, isNull);
+    expect(buttons.elementAt(2).onPressed, isNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 }
 
 class _RecordingAudioService implements CelebrationAudioService {
@@ -92,6 +121,12 @@ class _RecordingAudioService implements CelebrationAudioService {
 
   @override
   bool get isAvailable => true;
+
+  @override
+  bool supportsAnimalSound(String animalId) => true;
+
+  @override
+  bool get supportsSpeech => true;
 
   @override
   Future<void> playAnimalSound(String animalId) async {
@@ -110,4 +145,33 @@ class _RecordingAudioService implements CelebrationAudioService {
   Future<void> stop() async {
     events.add('stop');
   }
+
+  @override
+  Future<void> dispose() async {}
+}
+
+class _AnimalOnlyAudioService implements CelebrationAudioService {
+  @override
+  bool get isAvailable => true;
+
+  @override
+  bool supportsAnimalSound(String animalId) => animalId == 'cow';
+
+  @override
+  bool get supportsSpeech => false;
+
+  @override
+  Future<void> playAnimalSound(String animalId) async {}
+
+  @override
+  Future<void> speakWord({
+    required String languageCode,
+    required String text,
+  }) async {}
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> dispose() async {}
 }

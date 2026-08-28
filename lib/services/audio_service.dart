@@ -6,11 +6,20 @@
 abstract interface class CelebrationAudioService {
   bool get isAvailable;
 
+  /// Returns whether an animal clip is bundled for [animalId].
+  bool supportsAnimalSound(String animalId);
+
+  /// Speech remains separate from animal clips so a partial audio rollout can
+  /// disable only the controls whose licensed clips are not ready yet.
+  bool get supportsSpeech;
+
   Future<void> playAnimalSound(String animalId);
 
   Future<void> speakWord({required String languageCode, required String text});
 
   Future<void> stop();
+
+  Future<void> dispose();
 }
 
 /// Explicit prototype fallback until licensed clips and a platform player are
@@ -23,6 +32,12 @@ class UnavailableCelebrationAudioService implements CelebrationAudioService {
   bool get isAvailable => false;
 
   @override
+  bool supportsAnimalSound(String animalId) => false;
+
+  @override
+  bool get supportsSpeech => false;
+
+  @override
   Future<void> playAnimalSound(String animalId) async {}
 
   @override
@@ -33,4 +48,7 @@ class UnavailableCelebrationAudioService implements CelebrationAudioService {
 
   @override
   Future<void> stop() async {}
+
+  @override
+  Future<void> dispose() async {}
 }

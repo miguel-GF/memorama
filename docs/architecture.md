@@ -52,6 +52,10 @@ plugin y el selector de archivos fuera de las reglas del dominio.
 
 ### `lib/services`
 
+Durante el spike actual, `FreesoundCelebrationAudioService` reproduce solo el
+clip local de `cow`; las capacidades de sonido animal y voz se exponen por
+separado para que la UI no habilite controles sin recursos reales.
+
 `PurchaseService` adapta `in_app_purchase` a estados tipados y entitlements por
 ID. `full_access_lifetime` concede todos los paquetes; un producto
 `pack_<packId>` concede únicamente su paquete. `LocalBackupService` serializa

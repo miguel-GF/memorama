@@ -23,11 +23,17 @@ class _CelebrationOverlayState extends State<CelebrationOverlay> {
     super.initState();
     _audioService =
         widget.audioService ?? const UnavailableCelebrationAudioService();
-    _playAudio((audio) => audio.playAnimalSound(widget.pair.id));
+    _playAudio(
+      available: _audioService.supportsAnimalSound(widget.pair.id),
+      cue: (audio) => audio.playAnimalSound(widget.pair.id),
+    );
   }
 
-  void _playAudio(Future<void> Function(CelebrationAudioService) cue) {
-    if (!_audioService.isAvailable) return;
+  void _playAudio({
+    required bool available,
+    required Future<void> Function(CelebrationAudioService) cue,
+  }) {
+    if (!available) return;
     unawaited(_playAudioSafely(cue));
   }
 
@@ -105,18 +111,26 @@ class _CelebrationOverlayState extends State<CelebrationOverlay> {
                   ),
                   const SizedBox(height: 20),
                   _AudioControls(
-                    available: _audioService.isAvailable,
+                    animalAvailable: _audioService.supportsAnimalSound(
+                      widget.pair.id,
+                    ),
+                    speechAvailable: _audioService.supportsSpeech,
                     onAnimalSound: () => _playAudio(
-                      (audio) => audio.playAnimalSound(widget.pair.id),
+                      available: _audioService.supportsAnimalSound(
+                        widget.pair.id,
+                      ),
+                      cue: (audio) => audio.playAnimalSound(widget.pair.id),
                     ),
                     onSpanish: () => _playAudio(
-                      (audio) => audio.speakWord(
+                      available: _audioService.supportsSpeech,
+                      cue: (audio) => audio.speakWord(
                         languageCode: 'es-ES',
                         text: widget.pair.spanishName,
                       ),
                     ),
                     onEnglish: () => _playAudio(
-                      (audio) => audio.speakWord(
+                      available: _audioService.supportsSpeech,
+                      cue: (audio) => audio.speakWord(
                         languageCode: 'en-US',
                         text: widget.pair.englishName,
                       ),
@@ -134,13 +148,15 @@ class _CelebrationOverlayState extends State<CelebrationOverlay> {
 
 class _AudioControls extends StatelessWidget {
   const _AudioControls({
-    required this.available,
+    required this.animalAvailable,
+    required this.speechAvailable,
     required this.onAnimalSound,
     required this.onSpanish,
     required this.onEnglish,
   });
 
-  final bool available;
+  final bool animalAvailable;
+  final bool speechAvailable;
   final VoidCallback onAnimalSound;
   final VoidCallback onSpanish;
   final VoidCallback onEnglish;
@@ -151,19 +167,23 @@ class _AudioControls extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _AudioButton(
-          enabled: available,
+          enabled: animalAvailable,
           label: 'Sonido del animal',
           onPressed: onAnimalSound,
         ),
         const SizedBox(height: 10),
         _AudioButton(
-          enabled: available,
+          enabled: speechAvailable,
           label: 'Español',
           onPressed: onSpanish,
         ),
         const SizedBox(height: 10),
-        _AudioButton(enabled: available, label: 'Inglés', onPressed: onEnglish),
-        if (!available) ...[
+        _AudioButton(
+          enabled: speechAvailable,
+          label: 'Inglés',
+          onPressed: onEnglish,
+        ),
+        if (!animalAvailable || !speechAvailable) ...[
           const SizedBox(height: 8),
           Text(
             'Audio próximamente',
