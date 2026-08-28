@@ -30,6 +30,11 @@ void main() {
     expect(find.text('ES'), findsNothing);
     expect(find.text('EN'), findsNothing);
     expect(find.byTooltip('Cerrar'), findsOneWidget);
+    expect(find.text('Audio próximamente'), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(find.byType(FilledButton).first).onPressed,
+      isNull,
+    );
 
     await tester.pump(const Duration(seconds: 3));
     expect(find.text('Español'), findsOneWidget);
