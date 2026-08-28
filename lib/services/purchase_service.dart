@@ -53,8 +53,8 @@ abstract interface class PurchaseGateway {
 
 class InAppPurchaseGateway implements PurchaseGateway {
   InAppPurchaseGateway({required StoreCatalog catalog, InAppPurchase? billing})
-      : _catalog = catalog,
-        _billing = billing ?? InAppPurchase.instance;
+    : _catalog = catalog,
+      _billing = billing ?? InAppPurchase.instance;
 
   final StoreCatalog _catalog;
   final InAppPurchase _billing;
@@ -71,7 +71,8 @@ class InAppPurchaseGateway implements PurchaseGateway {
 
   @override
   Future<List<StoreProductDetails>> queryProducts(
-      Set<String> productIds) async {
+    Set<String> productIds,
+  ) async {
     final response = await _billing.queryProductDetails(productIds);
     if (response.error != null) return const [];
     return response.productDetails
@@ -169,14 +170,14 @@ class LocalPurchaseVerifier implements PurchaseVerifier {
 
   @override
   Future<PurchaseVerificationStatus> verify(
-      StorePurchaseUpdate purchase) async {
+    StorePurchaseUpdate purchase,
+  ) async {
     if (_catalog.find(purchase.productId) == null) {
       return PurchaseVerificationStatus.invalid;
     }
     return switch (purchase.status) {
       StorePurchaseStatus.purchased ||
-      StorePurchaseStatus.restored =>
-        PurchaseVerificationStatus.valid,
+      StorePurchaseStatus.restored => PurchaseVerificationStatus.valid,
       StorePurchaseStatus.pending => PurchaseVerificationStatus.pending,
       StorePurchaseStatus.canceled => PurchaseVerificationStatus.canceled,
       StorePurchaseStatus.error => PurchaseVerificationStatus.unavailable,
@@ -192,16 +193,18 @@ class PurchaseService extends ChangeNotifier {
     PurchaseGateway? gateway,
     EntitlementCache? cache,
     PurchaseVerifier? verifier,
-  })  : _catalog = catalog ?? const StoreCatalog.defaultCatalog(),
-        _gateway = gateway ??
-            InAppPurchaseGateway(
-              catalog: catalog ?? const StoreCatalog.defaultCatalog(),
-            ),
-        _cache = cache ?? const SharedPreferencesEntitlementCache(),
-        _verifier = verifier ??
-            LocalPurchaseVerifier(
-              catalog: catalog ?? const StoreCatalog.defaultCatalog(),
-            );
+  }) : _catalog = catalog ?? const StoreCatalog.defaultCatalog(),
+       _gateway =
+           gateway ??
+           InAppPurchaseGateway(
+             catalog: catalog ?? const StoreCatalog.defaultCatalog(),
+           ),
+       _cache = cache ?? const SharedPreferencesEntitlementCache(),
+       _verifier =
+           verifier ??
+           LocalPurchaseVerifier(
+             catalog: catalog ?? const StoreCatalog.defaultCatalog(),
+           );
 
   static final PurchaseService instance = PurchaseService();
 
@@ -231,11 +234,9 @@ class PurchaseService extends ChangeNotifier {
   List<StoreProductDetails> get products => List.unmodifiable(_products);
 
   bool canAccessPack(String packId, {bool included = false}) {
-    return EntitlementSnapshot(_ownedProductIds).canAccessPack(
-      packId,
-      included: included,
-      catalog: _catalog,
-    );
+    return EntitlementSnapshot(
+      _ownedProductIds,
+    ).canAccessPack(packId, included: included, catalog: _catalog);
   }
 
   Future<void> initialize() async {
@@ -281,9 +282,9 @@ class PurchaseService extends ChangeNotifier {
   Future<bool> buy(StoreProduct product) async {
     if (_disposed) return false;
     final details = _products.cast<StoreProductDetails?>().firstWhere(
-          (item) => item?.definition.productId == product.productId,
-          orElse: () => null,
-        );
+      (item) => item?.definition.productId == product.productId,
+      orElse: () => null,
+    );
     if (details == null) return false;
     final started = await _gateway.buyNonConsumable(details);
     if (started) _setState(PurchaseState.pending);

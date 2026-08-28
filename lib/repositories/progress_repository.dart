@@ -29,7 +29,7 @@ class SharedPreferencesProgressStore implements ProgressStore {
 
 class ProgressRepository {
   ProgressRepository({ProgressStore? store})
-      : _store = store ?? const SharedPreferencesProgressStore();
+    : _store = store ?? const SharedPreferencesProgressStore();
 
   final ProgressStore _store;
 

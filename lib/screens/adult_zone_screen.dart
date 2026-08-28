@@ -7,11 +7,7 @@ import 'package:memo_granja/services/local_backup_service.dart';
 import 'package:memo_granja/services/purchase_service.dart';
 
 class AdultZoneScreen extends StatefulWidget {
-  const AdultZoneScreen({
-    this.backupService,
-    this.purchaseService,
-    super.key,
-  });
+  const AdultZoneScreen({this.backupService, this.purchaseService, super.key});
 
   final LocalBackupService? backupService;
   final PurchaseService? purchaseService;
@@ -53,9 +49,9 @@ class _AdultZoneScreenState extends State<AdultZoneScreen> {
 
   void _answerChallenge(int answer) {
     if (answer != _answer) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Inténtalo de nuevo.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Inténtalo de nuevo.')));
       return;
     }
     setState(() => _verified = true);
@@ -236,8 +232,9 @@ class _AdultToolsState extends State<_AdultTools> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -305,7 +302,8 @@ class _PurchasePanelState extends State<_PurchasePanel> {
       animation: widget.service,
       builder: (context, child) {
         final service = widget.service;
-        final busy = service.state == PurchaseState.loading ||
+        final busy =
+            service.state == PurchaseState.loading ||
             service.state == PurchaseState.pending;
         if (service.hasAccess) {
           return Card(
@@ -346,7 +344,8 @@ class _PurchasePanelState extends State<_PurchasePanel> {
                           ? null
                           : () => widget.service.buy(product.definition),
                       child: Text(
-                          '${_label(product.definition)} · ${product.price}'),
+                        '${_label(product.definition)} · ${product.price}',
+                      ),
                     ),
                   ),
                 const SizedBox(height: 8),

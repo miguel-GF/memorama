@@ -11,9 +11,7 @@ void main() {
     final progressStore = _MemoryProgressStore();
     final files = _MemoryBackupFiles();
     final repository = ProgressRepository(store: progressStore);
-    await repository.save(
-      ProgressSnapshot(completedLevels: const ['farm:4']),
-    );
+    await repository.save(ProgressSnapshot(completedLevels: const ['farm:4']));
     final service = LocalBackupService(
       progressRepository: repository,
       files: files,
@@ -55,9 +53,7 @@ void main() {
   test('rejects an incompatible backup before writing it', () async {
     final progressStore = _MemoryProgressStore();
     final repository = ProgressRepository(store: progressStore);
-    await repository.save(
-      ProgressSnapshot(completedLevels: const ['farm:4']),
-    );
+    await repository.save(ProgressSnapshot(completedLevels: const ['farm:4']));
     final service = LocalBackupService(progressRepository: repository);
 
     expect(

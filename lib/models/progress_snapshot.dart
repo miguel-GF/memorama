@@ -1,8 +1,8 @@
 class ProgressSnapshot {
   ProgressSnapshot({Iterable<String> completedLevels = const []})
-      : completedLevels = Set.unmodifiable(
-          completedLevels.where((levelId) => levelId.trim().isNotEmpty),
-        );
+    : completedLevels = Set.unmodifiable(
+        completedLevels.where((levelId) => levelId.trim().isNotEmpty),
+      );
 
   final Set<String> completedLevels;
 
@@ -21,18 +21,15 @@ class ProgressSnapshot {
   }
 
   Map<String, Object?> toJson() => {
-        'completed_levels': completedLevels.toList(growable: false),
-      };
+    'completed_levels': completedLevels.toList(growable: false),
+  };
 
   bool isCompleted(String packId, int pairCount) =>
       completedLevels.contains(levelId(packId, pairCount));
 
   ProgressSnapshot markCompleted(String packId, int pairCount) {
     return ProgressSnapshot(
-      completedLevels: {
-        ...completedLevels,
-        levelId(packId, pairCount),
-      },
+      completedLevels: {...completedLevels, levelId(packId, pairCount)},
     );
   }
 

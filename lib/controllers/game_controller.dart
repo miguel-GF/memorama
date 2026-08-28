@@ -7,7 +7,7 @@ import 'package:memo_granja/models/memory_card.dart';
 
 class GameController extends ChangeNotifier {
   GameController({required List<CardPair> pairs, Random? random})
-      : _state = GameState(pairs: pairs, random: random);
+    : _state = GameState(pairs: pairs, random: random);
 
   final GameState _state;
 

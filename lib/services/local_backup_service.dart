@@ -77,8 +77,8 @@ class LocalBackupService {
   LocalBackupService({
     ProgressRepository? progressRepository,
     BackupFileGateway? files,
-  })  : _progressRepository = progressRepository ?? ProgressRepository(),
-        _files = files ?? const PlatformBackupFileGateway();
+  }) : _progressRepository = progressRepository ?? ProgressRepository(),
+       _files = files ?? const PlatformBackupFileGateway();
 
   final ProgressRepository _progressRepository;
   final BackupFileGateway _files;

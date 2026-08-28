@@ -25,8 +25,8 @@ class HomeScreen extends StatelessWidget {
                     Text(
                       'Memo Granja',
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                     const SizedBox(height: 48),
                     SizedBox(
@@ -36,9 +36,8 @@ class HomeScreen extends StatelessWidget {
                         onPressed: () {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
-                              builder: (_) => LevelSelectScreen(
-                                audioService: audioService,
-                              ),
+                              builder: (_) =>
+                                  LevelSelectScreen(audioService: audioService),
                             ),
                           );
                         },

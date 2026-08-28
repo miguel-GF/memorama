@@ -67,8 +67,9 @@ class _GameScreenState extends State<GameScreen> {
         barrierDismissible: true,
         barrierLabel: 'Cerrar celebración',
         barrierColor: Colors.black38,
-        transitionDuration:
-            reduceMotion ? AppMotion.reduced : AppMotion.overlayEntrance,
+        transitionDuration: reduceMotion
+            ? AppMotion.reduced
+            : AppMotion.overlayEntrance,
         transitionBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(
             opacity: animation,

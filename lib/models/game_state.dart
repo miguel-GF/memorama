@@ -16,8 +16,8 @@ class PairResolution {
 
 class GameState {
   GameState({required List<CardPair> pairs, Random? random})
-      : assert(pairs.isNotEmpty),
-        _cards = _buildDeck(pairs, random ?? Random());
+    : assert(pairs.isNotEmpty),
+      _cards = _buildDeck(pairs, random ?? Random());
 
   final List<MemoryCard> _cards;
   GamePhase _phase = GamePhase.idle;
@@ -57,8 +57,9 @@ class GameState {
 
     final pair = openCards.first.pair;
     final isMatch = pair.id == openCards.last.pair.id;
-    final nextStatus =
-        isMatch ? MemoryCardStatus.matched : MemoryCardStatus.hidden;
+    final nextStatus = isMatch
+        ? MemoryCardStatus.matched
+        : MemoryCardStatus.hidden;
     for (final openCard in openCards) {
       final index = _cards.indexWhere(
         (card) => card.instanceId == openCard.instanceId,
