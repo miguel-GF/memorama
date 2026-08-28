@@ -25,8 +25,8 @@ class HomeScreen extends StatelessWidget {
                     Text(
                       'Memo Granja',
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
+                            fontWeight: FontWeight.w800,
+                          ),
                     ),
                     const SizedBox(height: 48),
                     SizedBox(
