@@ -9,6 +9,9 @@ abstract interface class CelebrationAudioService {
   /// Returns whether an animal clip is bundled for [animalId].
   bool supportsAnimalSound(String animalId);
 
+  /// Number of variants available for the current animal clip set.
+  int get animalSoundVariantCount;
+
   /// Speech remains separate from animal clips so a partial audio rollout can
   /// disable only the controls whose licensed clips are not ready yet.
   bool get supportsSpeech;
@@ -33,6 +36,9 @@ class UnavailableCelebrationAudioService implements CelebrationAudioService {
 
   @override
   bool supportsAnimalSound(String animalId) => false;
+
+  @override
+  int get animalSoundVariantCount => 0;
 
   @override
   bool get supportsSpeech => false;

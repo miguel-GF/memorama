@@ -111,6 +111,10 @@ void main() {
     expect(buttons.elementAt(0).onPressed, isNotNull);
     expect(buttons.elementAt(1).onPressed, isNull);
     expect(buttons.elementAt(2).onPressed, isNull);
+    expect(
+      find.text('Cada toque prueba un sonido diferente (6 variantes).'),
+      findsOneWidget,
+    );
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
@@ -124,6 +128,9 @@ class _RecordingAudioService implements CelebrationAudioService {
 
   @override
   bool supportsAnimalSound(String animalId) => true;
+
+  @override
+  int get animalSoundVariantCount => 1;
 
   @override
   bool get supportsSpeech => true;
@@ -156,6 +163,9 @@ class _AnimalOnlyAudioService implements CelebrationAudioService {
 
   @override
   bool supportsAnimalSound(String animalId) => animalId == 'cow';
+
+  @override
+  int get animalSoundVariantCount => 6;
 
   @override
   bool get supportsSpeech => false;

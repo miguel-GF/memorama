@@ -24,3 +24,8 @@ flutter:
   assets:
     - assets/data/packs.json
     - assets/audio/animals/cow.mp3
+    - assets/audio/animals/cow_take3.mp3
+    - assets/audio/animals/cow_synthesized.mp3
+    - assets/audio/animals/cow_moan_jarred.mp3
+    - assets/audio/animals/cow_moo_manofham.mp3
+    - assets/audio/animals/cow_moo_invertedturtle.mp3

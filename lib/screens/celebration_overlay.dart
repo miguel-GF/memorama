@@ -114,6 +114,8 @@ class _CelebrationOverlayState extends State<CelebrationOverlay> {
                     animalAvailable: _audioService.supportsAnimalSound(
                       widget.pair.id,
                     ),
+                    animalSoundVariantCount:
+                        _audioService.animalSoundVariantCount,
                     speechAvailable: _audioService.supportsSpeech,
                     onAnimalSound: () => _playAudio(
                       available: _audioService.supportsAnimalSound(
@@ -149,6 +151,7 @@ class _CelebrationOverlayState extends State<CelebrationOverlay> {
 class _AudioControls extends StatelessWidget {
   const _AudioControls({
     required this.animalAvailable,
+    required this.animalSoundVariantCount,
     required this.speechAvailable,
     required this.onAnimalSound,
     required this.onSpanish,
@@ -156,6 +159,7 @@ class _AudioControls extends StatelessWidget {
   });
 
   final bool animalAvailable;
+  final int animalSoundVariantCount;
   final bool speechAvailable;
   final VoidCallback onAnimalSound;
   final VoidCallback onSpanish;
@@ -171,6 +175,18 @@ class _AudioControls extends StatelessWidget {
           label: 'Sonido del animal',
           onPressed: onAnimalSound,
         ),
+        if (animalAvailable && animalSoundVariantCount > 1) ...[
+          const SizedBox(height: 6),
+          Text(
+            'Cada toque prueba un sonido diferente '
+            '($animalSoundVariantCount variantes).',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              fontSize: 14,
+            ),
+          ),
+        ],
         const SizedBox(height: 10),
         _AudioButton(
           enabled: speechAvailable,
