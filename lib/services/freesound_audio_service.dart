@@ -1,28 +1,18 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:memo_granja/services/animal_sound_catalog.dart';
 import 'package:memo_granja/services/audio_service.dart';
-import 'package:memo_granja/services/audio_variant_cycle.dart';
 
-/// Plays the bundled Freesound animal clips sequentially while the rest of the
-/// audio catalog is being approved. The app remains offline because the MP3s
-/// are bundled.
+/// Plays the candidate-five Freesound animal clips bundled for review.
+///
+/// The app remains offline because the MP3s are bundled. Speech stays separate
+/// until the licensed Spanish and English clips are approved.
 class FreesoundCelebrationAudioService implements CelebrationAudioService {
   FreesoundCelebrationAudioService({AudioPlayer? player})
-      : _player = player ?? AudioPlayer(),
-        _cowCycle = AudioVariantCycle(_cowAssets);
-
-  static const _cowAssets = <String>[
-    'audio/animals/cow.mp3',
-    'audio/animals/cow_take3.mp3',
-    'audio/animals/cow_synthesized.mp3',
-    'audio/animals/cow_moan_jarred.mp3',
-    'audio/animals/cow_moo_manofham.mp3',
-    'audio/animals/cow_moo_invertedturtle.mp3',
-  ];
+      : _player = player ?? AudioPlayer();
 
   final AudioPlayer _player;
-  final AudioVariantCycle _cowCycle;
   Future<void> _operation = Future<void>.value();
   bool _disposed = false;
 
@@ -30,19 +20,21 @@ class FreesoundCelebrationAudioService implements CelebrationAudioService {
   bool get isAvailable => !_disposed;
 
   @override
-  bool supportsAnimalSound(String animalId) => !_disposed && animalId == 'cow';
+  bool supportsAnimalSound(String animalId) =>
+      !_disposed &&
+      AnimalSoundCatalog.candidateFiveAssets.containsKey(animalId);
 
   @override
-  int get animalSoundVariantCount => _cowCycle.length;
+  int get animalSoundVariantCount => 1;
 
   @override
   bool get supportsSpeech => false;
 
   @override
   Future<void> playAnimalSound(String animalId) async {
-    if (!supportsAnimalSound(animalId)) return;
+    final asset = AnimalSoundCatalog.assetFor(animalId);
+    if (!supportsAnimalSound(animalId) || asset == null) return;
 
-    final asset = _cowCycle.next();
     return _enqueue(() async {
       if (_disposed) return;
       await _player.setReleaseMode(ReleaseMode.stop);
@@ -62,7 +54,6 @@ class FreesoundCelebrationAudioService implements CelebrationAudioService {
 
   @override
   Future<void> stop() async {
-    _cowCycle.reset();
     if (_disposed) return;
     await _enqueue(_player.stop);
   }

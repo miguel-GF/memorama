@@ -30,7 +30,7 @@ pero no debe fingir que sustitutos temporales son una versión publicable.
 | Dominio | Motor Dart puro, controller observable y tests de taps/dispose | Probar ciclo de vida en dispositivo |
 | UI | Tokens y movimiento reducido iniciales | Completar adaptación y validación sensorial |
 | Catálogo | 12 conceptos, emoji temporal | Añadir contrato de assets finales |
-| Audio | Spike de seis clips CC0 de vaca | Completar voces, sonidos y spike de latencia |
+| Audio | Comparación de vaca + lote candidato #5 CC0 | Completar voces, sonidos y spike de latencia |
 | Persistencia | Progreso de niveles local | Ampliar con perfiles y migraciones |
 | Avatar | Ausente | Implementar composición animal + color + accesorio |
 | Backup | JSON manual de progreso; Auto Backup desactivado | Extender al modelo de perfiles |

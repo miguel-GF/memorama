@@ -24,8 +24,14 @@ flutter:
   assets:
     - assets/data/packs.json
     - assets/audio/animals/cow.mp3
-    - assets/audio/animals/cow_take3.mp3
-    - assets/audio/animals/cow_synthesized.mp3
-    - assets/audio/animals/cow_moan_jarred.mp3
-    - assets/audio/animals/cow_moo_manofham.mp3
-    - assets/audio/animals/cow_moo_invertedturtle.mp3
+    - assets/audio/animals/chicken_candidate5.mp3
+    - assets/audio/animals/dog_candidate5.mp3
+    - assets/audio/animals/cat_candidate5.mp3
+    - assets/audio/animals/pig_candidate5.mp3
+    - assets/audio/animals/horse_candidate5.mp3
+    - assets/audio/animals/sheep_candidate5.mp3
+    - assets/audio/animals/duck_candidate5.mp3
+    - assets/audio/animals/rabbit_candidate5.mp3
+    - assets/audio/animals/donkey_candidate5.mp3
+    - assets/audio/animals/rooster_candidate5.mp3
+    - assets/audio/animals/mouse_candidate5.mp3

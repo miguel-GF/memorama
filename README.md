@@ -6,10 +6,10 @@ backend propio. Todo el contenido jugable y el progreso permanecen en el
 dispositivo; la red se reservará para compras gestionadas por la tienda y para
 actualizaciones de la aplicación.
 
-> **Estado:** prototipo Flutter en desarrollo. La experiencia visual usa emoji
-> como arte temporal y solo incorpora seis variantes de sonido animal de prueba;
-> todavía no incluye el catálogo de audio final, perfiles ni compras reales
-> configuradas en Play. No es una versión publicable.
+> **Estado:** prototipo Flutter en desarrollo. La experiencia visual usa emoji,
+> conserva seis variantes de vaca para comparación y añade un lote candidato #5
+> para los otros animales; todavía no incluye el catálogo de audio final,
+> perfiles ni compras reales configuradas en Play. No es una versión publicable.
 
 ## Qué funciona hoy
 
@@ -26,8 +26,8 @@ actualizaciones de la aplicación.
 
 ## Qué no funciona todavía
 
-- Audio e imágenes finales (solo hay seis clips de vaca para la prueba; consulta
-  [`docs/audio-assets.md`](docs/audio-assets.md)).
+- Audio e imágenes finales (la vaca y el lote candidato #5 siguen en revisión;
+  consulta [`docs/audio-assets.md`](docs/audio-assets.md)).
 - Perfiles, estrellas y avatares.
 - Productos por paquete y configuración/validación real en Google Play.
 - Proyecto Android generado por el bootstrap; falta validar ejecución en un
