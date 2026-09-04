@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:memo_granja/app/app_theme.dart';
 import 'package:memo_granja/models/card_pack.dart';
 import 'package:memo_granja/repositories/pack_repository.dart';
+import 'package:memo_granja/screens/farm_order_screen.dart';
 import 'package:memo_granja/screens/game_screen.dart';
+import 'package:memo_granja/screens/sound_match_screen.dart';
 import 'package:memo_granja/services/audio_service.dart';
 
 class LevelSelectScreen extends StatefulWidget {
@@ -91,6 +94,52 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                     ),
                   ),
                 ),
+              const SizedBox(height: AppSpacing.small),
+              const Text(
+                'Otros juegos',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: AppSpacing.medium),
+              SizedBox(
+                height: 80,
+                child: FilledButton.tonalIcon(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SoundMatchScreen(
+                          pairs: farmPack.pairs,
+                          audioService: widget.audioService,
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.volume_up_rounded, size: 34),
+                  label: const Text(
+                    '¿Quién hace ese sonido?',
+                    style: TextStyle(fontSize: 20),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.medium),
+              SizedBox(
+                height: 80,
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => FarmOrderScreen(pairs: farmPack.pairs),
+                      ),
+                    );
+                  },
+                  icon:
+                      const Icon(Icons.format_list_numbered_rounded, size: 34),
+                  label: const Text(
+                    'Ordena la granja',
+                    style: TextStyle(fontSize: 20),
+                  ),
+                ),
+              ),
             ],
           );
         },

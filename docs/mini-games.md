@@ -1,13 +1,14 @@
 # Minijuegos lógicos
 
-Esta iteración prepara dos minijuegos como reglas puras. No agrega pantallas,
-rutas, timers ni dependencias nuevas; la UI se conectará en una fase posterior.
+Esta iteración incluye las reglas puras y una UI base para dos minijuegos. Se
+accede a ellos desde “Otros juegos” en la selección de niveles. No usan timers,
+backend ni dependencias nuevas.
 
 ## ¿Quién hace ese sonido?
 
 `SoundMatchGame` recibe rondas con un `targetId` y entre dos y varias opciones
-de IDs animales. Un controller reproducirá el sonido del objetivo mediante el
-servicio de audio y mostrará las opciones visuales.
+de IDs animales. `SoundMatchScreen` reproduce el sonido del objetivo mediante
+el servicio de audio y muestra las opciones visuales bilingües.
 
 - Una respuesta incorrecta devuelve `incorrect` y no cambia ronda ni puntaje.
 - Una respuesta correcta avanza a la siguiente ronda.

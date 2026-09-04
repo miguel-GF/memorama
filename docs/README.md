@@ -40,7 +40,7 @@ no elijas silenciosamente el texto que facilite el cambio.
 | Animación/celebración | Prototipo visual |
 | Sistema visual/sensorial | Tokens y movimiento reducido iniciales; falta validación |
 | Audio | Comparación de vaca y lote candidato #5 local; voces pendientes |
-| Minijuegos | Reglas puras de sonido y orden implementadas; UI pendiente |
+| Minijuegos | Reglas puras y pantallas base de sonido y orden implementadas |
 | Avatar global | Especificado; implementación pendiente |
 | Perfiles/progreso | Progreso de niveles local; perfiles pendientes |
 | Gate parental/IAP | Gate y servicio de compra única implementados; Play pendiente |

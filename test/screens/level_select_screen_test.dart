@@ -4,8 +4,10 @@ import 'package:memo_granja/app/app_theme.dart';
 import 'package:memo_granja/models/card_pack.dart';
 import 'package:memo_granja/models/card_pair.dart';
 import 'package:memo_granja/repositories/pack_repository.dart';
+import 'package:memo_granja/screens/farm_order_screen.dart';
 import 'package:memo_granja/screens/game_screen.dart';
 import 'package:memo_granja/screens/level_select_screen.dart';
+import 'package:memo_granja/screens/sound_match_screen.dart';
 
 const _pack = CardPack(
   id: 'farm',
@@ -79,6 +81,25 @@ void main() {
 
     expect(repository.attempts, 2);
     expect(find.textContaining('8 cartitas'), findsOneWidget);
+  });
+
+  testWidgets('offers both minigames from the farm catalog', (tester) async {
+    final repository = _SuccessfulPackRepository();
+    await tester.pumpWidget(_app(LevelSelectScreen(repository: repository)));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('¿Quién hace ese sonido?'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SoundMatchScreen), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    final orderButton = find.text('Ordena la granja');
+    await tester.ensureVisible(orderButton);
+    await tester.pumpAndSettle();
+    await tester.tap(orderButton);
+    await tester.pumpAndSettle();
+    expect(find.byType(FarmOrderScreen), findsOneWidget);
   });
 }
 
