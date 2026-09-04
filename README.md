@@ -22,12 +22,15 @@ actualizaciones de la aplicación.
 - Bloqueo de taps rápidos/tercera carta y reintento ante errores del catálogo.
 - Progreso de niveles local, respaldo JSON desde zona adulta y compra única preparada sin login propio.
 - Tokens visuales semánticos y alternativa inicial de movimiento reducido.
+- Lógica pura preparada para “¿Quién hace ese sonido?” y “Ordena la granja”,
+  con pruebas deterministas y sin penalizaciones.
 - Pruebas de reglas, taps, dispose durante comparación, navegación y catálogo.
 
 ## Qué no funciona todavía
 
 - Audio e imágenes finales (la vaca y el lote candidato #5 siguen en revisión;
   consulta [`docs/audio-assets.md`](docs/audio-assets.md)).
+- Las pantallas de los dos minijuegos todavía no están conectadas a la UI.
 - Perfiles, estrellas y avatares.
 - Productos por paquete y configuración/validación real en Google Play.
 - Proyecto Android generado por el bootstrap; falta validar ejecución en un

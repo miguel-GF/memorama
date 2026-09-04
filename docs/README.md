@@ -8,6 +8,7 @@
 | [`architecture.md`](architecture.md) | Límites, dependencias y flujo técnico | Vigente |
 | [`catalog.md`](catalog.md) | Contrato de `packs.json` y assets | Vigente |
 | [`audio-assets.md`](audio-assets.md) | Procedencia del clip de audio de prueba | Vigente |
+| [`mini-games.md`](mini-games.md) | Contratos lógicos de los minijuegos | Vigente |
 | [`plan-v1.md`](plan-v1.md) | Fases, gates, bloqueos y próximas tareas | Vigente |
 | [`design-system.md`](design-system.md) | Paleta y reglas sensoriales/accesibles | Vigente |
 | [`avatar-system.md`](avatar-system.md) | Avatar por capas, color y accesorio | Vigente |
@@ -39,6 +40,7 @@ no elijas silenciosamente el texto que facilite el cambio.
 | Animación/celebración | Prototipo visual |
 | Sistema visual/sensorial | Tokens y movimiento reducido iniciales; falta validación |
 | Audio | Comparación de vaca y lote candidato #5 local; voces pendientes |
+| Minijuegos | Reglas puras de sonido y orden implementadas; UI pendiente |
 | Avatar global | Especificado; implementación pendiente |
 | Perfiles/progreso | Progreso de niveles local; perfiles pendientes |
 | Gate parental/IAP | Gate y servicio de compra única implementados; Play pendiente |

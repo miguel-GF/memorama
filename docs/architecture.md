@@ -31,9 +31,9 @@ Compone `MaterialApp`, tema y dependencias raíz. No contiene reglas del juego.
 
 ### `lib/models`
 
-Contiene `CardPair`, `CardPack`, `MemoryCard` y la máquina `GameState`. Define
-identidades, fases e invariantes sin importar Flutter, pantallas, navegación,
-audio, Hive o IAP.
+Contiene `CardPair`, `CardPack`, `MemoryCard`, la máquina `GameState` y las
+reglas puras de `SoundMatchGame` y `FarmOrderGame`. Define identidades, fases e
+invariantes sin importar Flutter, pantallas, navegación, audio, Hive o IAP.
 
 ### `lib/controllers`
 
