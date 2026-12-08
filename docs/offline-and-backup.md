@@ -17,8 +17,8 @@ backup sea instantáneo.
 |---|---|---|
 | Catálogo/arte/audio | Bundle de la app | No; se reinstala/actualiza |
 | Preferencias | Local | No incluido en el backup actual |
-| Perfiles cosméticos | Local | Pendiente de perfiles |
-| Progreso de niveles | Local | JSON manual implementado |
+| Perfiles cosméticos | Local | JSON manual implementado |
+| Progreso de niveles | Local por perfil | JSON manual implementado |
 | Partida en curso | Memoria/local temporal | No en v1 |
 | Productos comprados | Tienda | No; restaurar desde tienda |
 | Cache de entitlements | Local derivado | No |
@@ -53,13 +53,14 @@ Referencia oficial que debe revalidarse al implementar:
 
 ## Decisión vigente
 
-**v1: backup cloud desactivado y backup JSON manual de progreso.** Es coherente
+**v1: backup cloud desactivado y backup JSON manual de perfiles/progreso.** Es coherente
 con la promesa estricta, reduce superficie de privacidad y permite restaurar lo
 que ya se guarda localmente sin crear una cuenta.
 
 La exportación e importación viven en `LocalBackupService` y están protegidas por
 la zona adulta. El JSON no cifra el contenido, no incluye entitlements ni tokens
-de compra, y se valida completo antes de escribir.
+de compra, y se valida completo antes de escribir. Restaurar reemplaza la
+colección local de perfiles; no fusiona silenciosamente perfiles.
 
 **v1.x opcional:** evaluar Auto Backup solo para progreso, preferencias y avatar,
 tras decisión explícita del propietario y actualización de textos de privacidad.

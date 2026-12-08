@@ -1,12 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:memo_granja/models/child_profile.dart';
+import 'package:memo_granja/repositories/profile_repository.dart';
 import 'package:memo_granja/screens/adult_zone_screen.dart';
 import 'package:memo_granja/screens/level_select_screen.dart';
+import 'package:memo_granja/screens/profile_selection_screen.dart';
 import 'package:memo_granja/services/audio_service.dart';
+import 'package:memo_granja/widgets/avatar_badge.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({this.audioService, super.key});
+  const HomeScreen({
+    this.audioService,
+    this.profile,
+    this.profileRepository,
+    super.key,
+  });
 
   final CelebrationAudioService? audioService;
+  final ChildProfile? profile;
+  final ProfileRepository? profileRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +31,10 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('🐄', style: TextStyle(fontSize: 112)),
+                    if (profile == null)
+                      const Text('🐄', style: TextStyle(fontSize: 112))
+                    else
+                      AvatarBadge(identity: profile!.avatar, size: 128),
                     const SizedBox(height: 16),
                     Text(
                       'Memo Granja',
@@ -36,8 +50,11 @@ class HomeScreen extends StatelessWidget {
                         onPressed: () {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
-                              builder: (_) =>
-                                  LevelSelectScreen(audioService: audioService),
+                              builder: (_) => LevelSelectScreen(
+                                audioService: audioService,
+                                profile: profile,
+                                profileRepository: profileRepository,
+                              ),
                             ),
                           );
                         },
@@ -57,13 +74,25 @@ class HomeScreen extends StatelessWidget {
             ),
             Positioned(
               top: 8,
+              left: 8,
+              child: profile == null
+                  ? const SizedBox.shrink()
+                  : IconButton.filledTonal(
+                      tooltip: 'Cambiar perfil',
+                      onPressed: () => _openProfileSelection(context),
+                      icon: const Icon(Icons.people_alt_outlined),
+                    ),
+            ),
+            Positioned(
+              top: 8,
               right: 8,
               child: IconButton.filledTonal(
                 tooltip: 'Zona de adultos',
                 onPressed: () {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => const AdultZoneScreen(),
+                      builder: (_) =>
+                          AdultZoneScreen(profileRepository: profileRepository),
                     ),
                   );
                 },
@@ -71,6 +100,29 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  void _openProfileSelection(BuildContext context) {
+    final repository = profileRepository ?? ProfileRepository();
+    final navigator = Navigator.of(context);
+    navigator.pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => ProfileSelectionScreen(
+          repository: repository,
+          onProfileSelected: (selected) {
+            navigator.pushReplacement(
+              MaterialPageRoute<void>(
+                builder: (_) => HomeScreen(
+                  audioService: audioService,
+                  profile: selected,
+                  profileRepository: repository,
+                ),
+              ),
+            );
+          },
         ),
       ),
     );

@@ -1,27 +1,52 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:memo_granja/app/app_theme.dart';
+import 'package:memo_granja/models/adult_challenge.dart';
 import 'package:memo_granja/models/store_product.dart';
+import 'package:memo_granja/repositories/profile_repository.dart';
 import 'package:memo_granja/services/local_backup_service.dart';
 import 'package:memo_granja/services/purchase_service.dart';
 
 class AdultZoneScreen extends StatefulWidget {
-  const AdultZoneScreen({this.backupService, this.purchaseService, super.key});
+  const AdultZoneScreen({
+    this.backupService,
+    this.purchaseService,
+    this.profileRepository,
+    this.challengeGenerator,
+    super.key,
+  });
 
   final LocalBackupService? backupService;
   final PurchaseService? purchaseService;
+  final ProfileRepository? profileRepository;
+  final AdultChallengeGenerator? challengeGenerator;
 
   @override
   State<AdultZoneScreen> createState() => _AdultZoneScreenState();
 }
 
 class _AdultZoneScreenState extends State<AdultZoneScreen> {
-  static const _answer = 7;
+  late final AdultChallengeGenerator _challengeGenerator;
+  late AdultChallenge _challenge;
   Timer? _holdTimer;
   bool _holding = false;
   bool _challengeVisible = false;
   bool _verified = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _challengeGenerator =
+        widget.challengeGenerator ?? AdultChallengeGenerator(random: Random());
+    _challenge = const AdultChallenge(
+      left: 3,
+      operator: '+',
+      right: 4,
+      options: [6, 7, 8],
+    );
+  }
 
   @override
   void dispose() {
@@ -48,10 +73,13 @@ class _AdultZoneScreenState extends State<AdultZoneScreen> {
   }
 
   void _answerChallenge(int answer) {
-    if (answer != _answer) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Inténtalo de nuevo.')));
+    if (!_challenge.accepts(answer)) {
+      setState(() {
+        _challenge = _challengeGenerator.next(previous: _challenge);
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('¡Nueva cuenta! Inténtalo.')),
+      );
       return;
     }
     setState(() => _verified = true);
@@ -66,8 +94,10 @@ class _AdultZoneScreenState extends State<AdultZoneScreen> {
             ? _AdultTools(
                 backupService: widget.backupService,
                 purchaseService: widget.purchaseService,
+                profileRepository: widget.profileRepository,
               )
             : _GateContent(
+                challenge: _challenge,
                 challengeVisible: _challengeVisible,
                 holding: _holding,
                 onAnswer: _answerChallenge,
@@ -81,6 +111,7 @@ class _AdultZoneScreenState extends State<AdultZoneScreen> {
 
 class _GateContent extends StatelessWidget {
   const _GateContent({
+    required this.challenge,
     required this.challengeVisible,
     required this.holding,
     required this.onAnswer,
@@ -88,6 +119,7 @@ class _GateContent extends StatelessWidget {
     required this.onStartHold,
   });
 
+  final AdultChallenge challenge;
   final bool challengeVisible;
   final bool holding;
   final ValueChanged<int> onAnswer;
@@ -144,13 +176,13 @@ class _GateContent extends StatelessWidget {
                 ),
               ),
             ] else ...[
-              const Text(
-                'Resuelve esta cuenta para continuar: 3 + 4',
+              Text(
+                'Resuelve esta cuenta para continuar: ${challenge.expression}',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20),
+                style: const TextStyle(fontSize: 20),
               ),
               const SizedBox(height: 16),
-              for (final answer in const [6, 7, 8])
+              for (final answer in challenge.options)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: SizedBox(
@@ -174,10 +206,15 @@ class _GateContent extends StatelessWidget {
 }
 
 class _AdultTools extends StatefulWidget {
-  const _AdultTools({this.backupService, this.purchaseService});
+  const _AdultTools({
+    this.backupService,
+    this.purchaseService,
+    this.profileRepository,
+  });
 
   final LocalBackupService? backupService;
   final PurchaseService? purchaseService;
+  final ProfileRepository? profileRepository;
 
   @override
   State<_AdultTools> createState() => _AdultToolsState();
@@ -192,7 +229,8 @@ class _AdultToolsState extends State<_AdultTools> {
   void initState() {
     super.initState();
     _purchaseService = widget.purchaseService ?? PurchaseService.instance;
-    _backupService = widget.backupService ?? LocalBackupService();
+    _backupService = widget.backupService ??
+        LocalBackupService(profileRepository: widget.profileRepository);
     unawaited(_purchaseService.initialize());
   }
 

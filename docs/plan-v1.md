@@ -31,10 +31,10 @@ pero no debe fingir que sustitutos temporales son una versión publicable.
 | UI | Tokens y movimiento reducido iniciales | Completar adaptación y validación sensorial |
 | Catálogo | 12 conceptos, emoji temporal | Añadir contrato de assets finales |
 | Audio | Comparación de vaca + lote candidato #5 CC0 | Completar voces, sonidos y spike de latencia |
-| Minijuegos | Reglas y pantallas base de sonido y orden | Validar interacción y accesibilidad en dispositivos reales |
-| Persistencia | Progreso de niveles local | Ampliar con perfiles y migraciones |
-| Avatar | Ausente | Implementar composición animal + color + accesorio |
-| Backup | JSON manual de progreso; Auto Backup desactivado | Extender al modelo de perfiles |
+| Minijuegos | Cuatro modos con reglas y pantallas base | Validar interacción y accesibilidad en dispositivos reales |
+| Persistencia | Hasta cuatro perfiles, progreso aislado y migración v1 | Probar corrupción y reinicio en dispositivos reales |
+| Avatar | Composición animal + color + accesorio con placeholder | Sustituir por arte licenciado y validar contraste |
+| Backup | JSON manual de perfiles/progreso; Auto Backup desactivado | Probar restore en dispositivo real |
 | IAP | Entitlements por producto + gate adulto; Play pendiente | Configurar y probar productos reales |
 
 ## Fase A — Toolchain reproducible
@@ -137,8 +137,15 @@ Implementación:
   dispersas por widgets.
 - Guardar IDs, nunca colores ARGB o rutas crudas, para permitir migraciones.
 
+Estado actual: `ProfileRepository` persiste hasta cuatro perfiles locales y
+migra el progreso individual anterior al primer perfil. `ProfileSelectionScreen`
+y `ProfileEditorScreen` ya cubren selección, creación y edición; el arte del
+avatar sigue siendo placeholder.
+
 **Gate de salida:** cuatro combinaciones se distinguen también en escala de grises
-gracias a animal/accesorio, y sobreviven a un reinicio local.
+gracias a animal/accesorio, y sobreviven a un reinicio local. El contrato y la
+persistencia están cubiertos; la validación visual en dispositivos reales sigue
+pendiente.
 
 ## Fase F — Persistencia local versionada
 
@@ -159,12 +166,12 @@ impiden abrir y nunca convierten un error en compras concedidas.
 ## Fase G — Backup local y decisión cloud
 
 **Decisión vigente para v1:** desactivar backup cloud y ofrecer JSON manual de
-progreso desde la zona adulta. Android Auto Backup puede copiar datos de app a la
+perfiles y progreso desde la zona adulta. Android Auto Backup puede copiar datos de app a la
 cuenta Google del adulto, lo cual contradice literalmente «nada sale del
 dispositivo», y no existe de la misma forma en Fire OS.
 
-El backup manual ya valida esquema y restaura solo progreso. Nunca restaura una
-compra; la licencia se recupera desde la cuenta de la tienda.
+El backup manual ya valida esquema y restaura perfiles y progreso. Nunca restaura
+una compra; la licencia se recupera desde la cuenta de la tienda.
 
 Si producto elige backup en una versión posterior:
 
@@ -187,7 +194,8 @@ la UI: no es almacenamiento administrado por la app ni sincronización inmediata
 
 **Objetivo:** separar de forma inequívoca juego y acciones adultas.
 
-- Mantener 3 segundos y luego resolver una suma simple aleatoria.
+- Mantener 3 segundos y luego resolver una cuenta simple; cada error genera otra
+  pregunta y otras opciones aleatorias.
 - Caducar autorización al salir de la zona o tras inactividad breve.
 - Proteger idioma, backup, corona, restauración, tienda y enlaces.
 - No mostrar precios antes del gate.

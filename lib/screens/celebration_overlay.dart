@@ -3,13 +3,21 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:memo_granja/app/app_theme.dart';
 import 'package:memo_granja/models/card_pair.dart';
+import 'package:memo_granja/models/child_profile.dart';
 import 'package:memo_granja/services/audio_service.dart';
+import 'package:memo_granja/widgets/avatar_badge.dart';
 
 class CelebrationOverlay extends StatefulWidget {
-  const CelebrationOverlay({required this.pair, this.audioService, super.key});
+  const CelebrationOverlay({
+    required this.pair,
+    this.audioService,
+    this.profile,
+    super.key,
+  });
 
   final CardPair pair;
   final CelebrationAudioService? audioService;
+  final ChildProfile? profile;
 
   @override
   State<CelebrationOverlay> createState() => _CelebrationOverlayState();
@@ -98,6 +106,10 @@ class _CelebrationOverlayState extends State<CelebrationOverlay> {
                   ),
                   const Text('✦  ⭐  ✦', style: TextStyle(fontSize: 32)),
                   const SizedBox(height: 12),
+                  if (widget.profile != null) ...[
+                    AvatarBadge(identity: widget.profile!.avatar, size: 72),
+                    const SizedBox(height: 12),
+                  ],
                   Text(widget.pair.emoji, style: const TextStyle(fontSize: 96)),
                   const SizedBox(height: 16),
                   _LanguageBubble(

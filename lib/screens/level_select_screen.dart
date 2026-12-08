@@ -1,20 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:memo_granja/app/app_theme.dart';
 import 'package:memo_granja/models/card_pack.dart';
+import 'package:memo_granja/models/child_profile.dart';
 import 'package:memo_granja/repositories/pack_repository.dart';
+import 'package:memo_granja/repositories/profile_repository.dart';
 import 'package:memo_granja/screens/farm_order_screen.dart';
+import 'package:memo_granja/screens/find_missing_screen.dart';
 import 'package:memo_granja/screens/game_screen.dart';
 import 'package:memo_granja/screens/sound_match_screen.dart';
 import 'package:memo_granja/services/audio_service.dart';
+import 'package:memo_granja/widgets/avatar_badge.dart';
 
 class LevelSelectScreen extends StatefulWidget {
   const LevelSelectScreen({
     super.key,
     this.audioService,
+    this.profile,
+    this.profileRepository,
     this.repository = const PackRepository(),
   });
 
   final CelebrationAudioService? audioService;
+  final ChildProfile? profile;
+  final ProfileRepository? profileRepository;
   final PackRepository repository;
 
   @override
@@ -66,6 +74,24 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
           return ListView(
             padding: const EdgeInsets.all(24),
             children: [
+              if (widget.profile != null) ...[
+                Row(
+                  children: [
+                    AvatarBadge(identity: widget.profile!.avatar, size: 58),
+                    const SizedBox(width: AppSpacing.medium),
+                    Expanded(
+                      child: Text(
+                        '¡Listo para jugar!\n${widget.profile!.progress.completedLevels.length} niveles completados',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.large),
+              ],
               for (final pairCount in const [4, 6, 8])
                 Padding(
                   padding: const EdgeInsets.only(bottom: 16),
@@ -79,6 +105,8 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                               audioService: widget.audioService,
                               packId: farmPack.id,
                               pairs: farmPack.pairs.take(pairCount).toList(),
+                              profile: widget.profile,
+                              profileRepository: widget.profileRepository,
                             ),
                           ),
                         );
@@ -110,6 +138,7 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                         builder: (_) => SoundMatchScreen(
                           pairs: farmPack.pairs,
                           audioService: widget.audioService,
+                          profile: widget.profile,
                         ),
                       ),
                     );
@@ -128,14 +157,40 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
                   onPressed: () {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => FarmOrderScreen(pairs: farmPack.pairs),
+                        builder: (_) => FarmOrderScreen(
+                          pairs: farmPack.pairs,
+                          profile: widget.profile,
+                        ),
                       ),
                     );
                   },
-                  icon:
-                      const Icon(Icons.format_list_numbered_rounded, size: 34),
+                  icon: const Icon(
+                    Icons.format_list_numbered_rounded,
+                    size: 34,
+                  ),
                   label: const Text(
                     'Ordena la granja',
+                    style: TextStyle(fontSize: 20),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.medium),
+              SizedBox(
+                height: 80,
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => FindMissingScreen(
+                          pairs: farmPack.pairs,
+                          profile: widget.profile,
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.visibility_off_outlined, size: 34),
+                  label: const Text(
+                    '¿Cuál animal falta?',
                     style: TextStyle(fontSize: 20),
                   ),
                 ),

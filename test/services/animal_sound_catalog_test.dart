@@ -23,7 +23,9 @@ void main() {
       containsAll(expectedIds),
     );
     expect(
-        AnimalSoundCatalog.candidateFiveAssets, hasLength(expectedIds.length));
+      AnimalSoundCatalog.candidateFiveAssets,
+      hasLength(expectedIds.length),
+    );
     expect(
       AnimalSoundCatalog.candidateFiveAssets.values,
       everyElement(startsWith('audio/animals/')),

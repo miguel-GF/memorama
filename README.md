@@ -8,8 +8,9 @@ actualizaciones de la aplicación.
 
 > **Estado:** prototipo Flutter en desarrollo. La experiencia visual usa emoji,
 > conserva seis variantes de vaca para comparación y añade un lote candidato #5
-> para los otros animales; todavía no incluye el catálogo de audio final,
-> perfiles ni compras reales configuradas en Play. No es una versión publicable.
+> para los otros animales; ya incluye cuatro modos de juego, hasta cuatro
+> perfiles locales con avatar y un gate adulto con preguntas rotativas. Todavía
+> no es una versión publicable: faltan arte/audio finales y compras reales.
 
 ## Qué funciona hoy
 
@@ -21,8 +22,11 @@ actualizaciones de la aplicación.
 - Máquina de fases independiente de Flutter y controller observable para la UI.
 - Bloqueo de taps rápidos/tercera carta y reintento ante errores del catálogo.
 - Progreso de niveles local, respaldo JSON desde zona adulta y compra única preparada sin login propio.
+- Cuatro modos jugables: memorama, sonido, ordenar y “¿Cuál animal falta?”.
+- Selector local de hasta cuatro perfiles, avatar por animal/color/accesorio y progreso aislado por perfil.
+- El gate adulto cambia la cuenta y las opciones después de cada respuesta incorrecta.
 - Tokens visuales semánticos y alternativa inicial de movimiento reducido.
-- Lógica pura preparada para “¿Quién hace ese sonido?” y “Ordena la granja”,
+- Lógica pura preparada para los tres minijuegos,
   con pruebas deterministas y sin penalizaciones.
 - Pruebas de reglas, taps, dispose durante comparación, navegación y catálogo.
 
@@ -30,9 +34,9 @@ actualizaciones de la aplicación.
 
 - Audio e imágenes finales (la vaca y el lote candidato #5 siguen en revisión;
   consulta [`docs/audio-assets.md`](docs/audio-assets.md)).
-- Las pantallas base de los dos minijuegos están conectadas desde “Otros juegos”;
+- Las pantallas base de los tres minijuegos están conectadas desde “Otros juegos”;
   falta la validación visual en dispositivos reales.
-- Perfiles, estrellas y avatares.
+- Arte final de perfiles/avatares, estrellas y audio de enseñanza.
 - Productos por paquete y configuración/validación real en Google Play.
 - Proyecto Android generado por el bootstrap; falta validar ejecución en un
   dispositivo Android.

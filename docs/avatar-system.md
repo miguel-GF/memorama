@@ -75,6 +75,15 @@ paquete incluye accesorios, siempre debe quedar suficiente diferenciación grati
 En el tablero nunca invade la cuadrícula. En cada celebración aparece una vez y
 su pose termina; no rebota permanentemente.
 
+## Implementación actual
+
+`ProfileSelectionScreen` permite crear y elegir hasta cuatro perfiles locales.
+`ProfileEditorScreen` guía las tres elecciones y guarda solo los IDs mediante
+`ProfileRepository`; `AvatarBadge` compone una previsualización local con emoji,
+color y accesorio. El emoji y los símbolos son placeholders explícitos hasta
+recibir arte final con licencia. El avatar se muestra en inicio, selección,
+encabezados de juegos y celebración.
+
 ## Accesibilidad y sensibilidad
 
 - Perfil no se diferencia solo por color: animal y accesorio aportan forma.

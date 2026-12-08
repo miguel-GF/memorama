@@ -4,13 +4,16 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:memo_granja/app/app_theme.dart';
 import 'package:memo_granja/models/card_pair.dart';
+import 'package:memo_granja/models/child_profile.dart';
 import 'package:memo_granja/models/sound_match_game.dart';
 import 'package:memo_granja/services/audio_service.dart';
+import 'package:memo_granja/widgets/avatar_badge.dart';
 
 class SoundMatchScreen extends StatefulWidget {
   const SoundMatchScreen({
     required this.pairs,
     this.audioService,
+    this.profile,
     this.roundCount = 5,
     this.optionsPerRound = 3,
     this.random,
@@ -19,6 +22,7 @@ class SoundMatchScreen extends StatefulWidget {
 
   final List<CardPair> pairs;
   final CelebrationAudioService? audioService;
+  final ChildProfile? profile;
   final int roundCount;
   final int optionsPerRound;
   final Random? random;
@@ -54,7 +58,10 @@ class _SoundMatchScreenState extends State<SoundMatchScreen> {
   SoundMatchGame _newGame() {
     if (_pairsById.length < 2) {
       throw ArgumentError.value(
-          widget.pairs, 'pairs', 'must contain two pairs');
+        widget.pairs,
+        'pairs',
+        'must contain two pairs',
+      );
     }
     final ids = _pairsById.keys.toList(growable: false);
     final roundCount = min(widget.roundCount, ids.length);
@@ -106,7 +113,15 @@ class _SoundMatchScreenState extends State<SoundMatchScreen> {
   Widget build(BuildContext context) {
     final round = _game.currentRound;
     return Scaffold(
-      appBar: AppBar(title: const Text('¿Quién hace ese sonido?')),
+      appBar: AppBar(
+        leading: widget.profile == null
+            ? null
+            : Padding(
+                padding: const EdgeInsets.all(6),
+                child: AvatarBadge(identity: widget.profile!.avatar, size: 40),
+              ),
+        title: const Text('¿Quién hace ese sonido?'),
+      ),
       body: SafeArea(
         child: round == null
             ? _CompletedView(score: _game.score, onRestart: _restart)
@@ -116,8 +131,9 @@ class _SoundMatchScreenState extends State<SoundMatchScreen> {
                 roundNumber: _game.roundNumber,
                 totalRounds: _game.totalRounds,
                 feedback: _feedback,
-                audioAvailable:
-                    _audioService.supportsAnimalSound(round.targetId),
+                audioAvailable: _audioService.supportsAnimalSound(
+                  round.targetId,
+                ),
                 onSound: () => unawaited(_playCurrentSound()),
                 onSelect: _selectAnimal,
               ),
@@ -304,10 +320,7 @@ class _CompletedView extends StatelessWidget {
               child: FilledButton.icon(
                 onPressed: onRestart,
                 icon: const Icon(Icons.replay_rounded, size: 34),
-                label: const Text(
-                  'OTRA RONDA',
-                  style: TextStyle(fontSize: 22),
-                ),
+                label: const Text('OTRA RONDA', style: TextStyle(fontSize: 22)),
               ),
             ),
           ],

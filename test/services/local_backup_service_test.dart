@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:memo_granja/models/avatar_identity.dart';
 import 'package:memo_granja/models/progress_snapshot.dart';
+import 'package:memo_granja/repositories/profile_repository.dart';
 import 'package:memo_granja/repositories/progress_repository.dart';
 import 'package:memo_granja/services/local_backup_service.dart';
 
@@ -64,6 +66,47 @@ void main() {
     );
     expect((await repository.load()).isCompleted('farm', 4), isTrue);
   });
+
+  test('exports and imports all local profiles without purchase data',
+      () async {
+    final exportStore = _MemoryProfileStore();
+    final exportRepository = ProfileRepository(store: exportStore);
+    final profile = await exportRepository.createProfile(
+      avatar: const AvatarIdentity(
+        animalId: 'rabbit',
+        colorId: 'coral',
+        accessoryId: 'bow',
+      ),
+    );
+    await exportRepository.markLevelCompleted(
+      profileId: profile.id,
+      packId: 'farm',
+      pairCount: 6,
+    );
+    final files = _MemoryBackupFiles();
+    final exportService = LocalBackupService(
+      profileRepository: exportRepository,
+      files: files,
+    );
+
+    final exportedResult = await exportService.exportBackup();
+    final exported = utf8.decode(files.savedBytes!);
+    final importRepository = ProfileRepository(store: _MemoryProfileStore());
+    final importService = LocalBackupService(
+      profileRepository: importRepository,
+      files: _MemoryBackupFiles(
+        pickedBytes: Uint8List.fromList(utf8.encode(exported)),
+      ),
+    );
+    final importedResult = await importService.importBackup();
+    final imported = (await importRepository.load()).activeProfile!;
+
+    expect(exportedResult.profileCount, 1);
+    expect(importedResult?.profileCount, 1);
+    expect(exported, isNot(contains('full_access_lifetime')));
+    expect(imported.avatar, profile.avatar);
+    expect(imported.progress.isCompleted('farm', 6), isTrue);
+  });
 }
 
 class _MemoryBackupFiles implements BackupFileGateway {
@@ -92,4 +135,14 @@ class _MemoryProgressStore implements ProgressStore {
   Future<void> write(String next) async {
     value = next;
   }
+}
+
+class _MemoryProfileStore implements ProfileStore {
+  String? value;
+
+  @override
+  Future<String?> read() async => value;
+
+  @override
+  Future<void> write(String next) async => value = next;
 }

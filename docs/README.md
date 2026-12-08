@@ -40,11 +40,11 @@ no elijas silenciosamente el texto que facilite el cambio.
 | Animación/celebración | Prototipo visual |
 | Sistema visual/sensorial | Tokens y movimiento reducido iniciales; falta validación |
 | Audio | Comparación de vaca y lote candidato #5 local; voces pendientes |
-| Minijuegos | Reglas puras y pantallas base de sonido y orden implementadas |
-| Avatar global | Especificado; implementación pendiente |
-| Perfiles/progreso | Progreso de niveles local; perfiles pendientes |
+| Minijuegos | Cuatro modos: memorama, sonido, orden y animal faltante |
+| Avatar global | Selector animal/color/accesorio implementado con placeholder emoji |
+| Perfiles/progreso | Hasta cuatro perfiles locales con progreso aislado y migración v1 |
 | Gate parental/IAP | Gate y servicio de compra única implementados; Play pendiente |
-| Backup | Exportación/restauración local de progreso; Auto Backup desactivado |
+| Backup | Exportación/restauración local de perfiles y progreso; Auto Backup desactivado |
 | Android generado | Generado; falta validar en un dispositivo Android |
 | Amazon | Fuera del alcance actual |
 
@@ -53,7 +53,7 @@ no elijas silenciosamente el texto que facilite el cambio.
 1. Identidad definitiva del publicador y `applicationId`.
 2. Versión exacta de Flutter que se fijará en CI (ver `toolchain.md`).
 3. Arte, voces, licencias y presupuesto de assets.
-4. Perfil único en v1 frente a multiperfil.
-5. Persistencia y estrategia de migraciones.
+4. Arte final y licencias del avatar por capas.
+5. Validación sensorial de perfiles y minijuegos en dispositivos reales.
 6. Modelo económico y semántica restaurable de entitlements.
 7. Confirmar backup cloud desactivado en v1 o aceptar el cambio de privacidad.

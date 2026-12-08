@@ -31,9 +31,10 @@ Compone `MaterialApp`, tema y dependencias raíz. No contiene reglas del juego.
 
 ### `lib/models`
 
-Contiene `CardPair`, `CardPack`, `MemoryCard`, la máquina `GameState` y las
-reglas puras de `SoundMatchGame` y `FarmOrderGame`. Define identidades, fases e
-invariantes sin importar Flutter, pantallas, navegación, audio, Hive o IAP.
+Contiene `CardPair`, `CardPack`, `MemoryCard`, la máquina `GameState`, las
+reglas puras de los cuatro juegos, `AvatarIdentity`, `ChildProfile` y los
+desafíos adultos. Define identidades, fases e invariantes sin importar Flutter,
+pantallas, navegación, audio, almacenamiento o IAP.
 
 ### `lib/controllers`
 
@@ -46,7 +47,10 @@ Traduce fuentes externas a modelos. `PackRepository` carga el catálogo incluido
 en el bundle y `ProgressRepository` guarda el progreso local. La UI no debe
 conocer SharedPreferences ni SDKs de tienda.
 
-`ProgressRepository` guarda el progreso local mediante una interfaz pequeña. El
+`ProgressRepository` conserva compatibilidad con el progreso individual previo.
+`ProfileRepository` guarda hasta cuatro perfiles, avatar, perfil activo y
+progreso separado mediante una interfaz pequeña; también migra el progreso v1
+anterior al primer perfil. La UI no lee SharedPreferences directamente. El
 servicio de compras y el backup usan gateways/cache inyectables para mantener el
 plugin y el selector de archivos fuera de las reglas del dominio.
 
@@ -61,7 +65,7 @@ reales.
 `PurchaseService` adapta `in_app_purchase` a estados tipados y entitlements por
 ID. `full_access_lifetime` concede todos los paquetes; un producto
 `pack_<packId>` concede únicamente su paquete. `LocalBackupService` serializa
-progreso y nunca serializa derechos de compra.
+perfiles/progreso y nunca serializa derechos de compra.
 
 `CelebrationAudioService` recibe solo IDs semánticos y textos con código de
 idioma. El panel intenta un sonido de animal al abrir y expone repeticiones
@@ -76,15 +80,18 @@ contraste, semántica y ausencia de caminos accidentales hacia contenido adulto.
 
 ## Flujo de partida actual
 
-1. `PackRepository` carga y decodifica `packs.json`.
-2. La selección de nivel toma 4, 6 u 8 pares del paquete Granja.
-3. `GameState` duplica y baraja cada concepto.
-4. El motor avanza por `idle`, `oneRevealed`, `resolving`, `celebrating` y
+1. `ProfileRepository` carga el perfil activo o presenta la selección local de
+   hasta cuatro perfiles; el avatar acompaña el flujo.
+2. `PackRepository` carga y decodifica `packs.json`.
+3. La selección de nivel toma 4, 6 u 8 pares del paquete Granja.
+4. `GameState` duplica y baraja cada concepto.
+5. El motor avanza por `idle`, `oneRevealed`, `resolving`, `celebrating` y
    `complete`; durante las tres últimas no acepta nuevas cartas.
-5. Tras la pausa visual, las cartas se marcan como pareja o vuelven a ocultarse.
-6. Una coincidencia abre la celebración ES/EN; permanece hasta que el niño usa
+6. Tras la pausa visual, las cartas se marcan como pareja o vuelven a ocultarse.
+7. Una coincidencia abre la celebración ES/EN; permanece hasta que el niño usa
    Cerrar (X o barrera) y luego se confirma su final.
-7. Cuando todas están emparejadas, se muestra el final y se vuelve a nivel.
+8. Cuando todas están emparejadas, se registra el nivel en el perfil activo, se
+   muestra el final y se vuelve a nivel.
 
 ## Invariantes
 

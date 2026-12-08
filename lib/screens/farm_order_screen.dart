@@ -3,18 +3,22 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:memo_granja/app/app_theme.dart';
 import 'package:memo_granja/models/card_pair.dart';
+import 'package:memo_granja/models/child_profile.dart';
 import 'package:memo_granja/models/farm_order_game.dart';
+import 'package:memo_granja/widgets/avatar_badge.dart';
 
 class FarmOrderScreen extends StatefulWidget {
   const FarmOrderScreen({
     required this.pairs,
     this.itemCount = 4,
+    this.profile,
     this.random,
     super.key,
   });
 
   final List<CardPair> pairs;
   final int itemCount;
+  final ChildProfile? profile;
   final Random? random;
 
   @override
@@ -71,7 +75,15 @@ class _FarmOrderScreenState extends State<FarmOrderScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ordena la granja')),
+      appBar: AppBar(
+        leading: widget.profile == null
+            ? null
+            : Padding(
+                padding: const EdgeInsets.all(6),
+                child: AvatarBadge(identity: widget.profile!.avatar, size: 40),
+              ),
+        title: const Text('Ordena la granja'),
+      ),
       body: SafeArea(
         child: _game.isComplete
             ? _CompletedOrderView(onRestart: _restart)
@@ -259,8 +271,10 @@ class _EmptySlot extends StatelessWidget {
           border: Border.all(color: AppColors.outline),
         ),
         child: const Center(
-          child: Text('?',
-              style: TextStyle(fontSize: 28, color: AppColors.inkMuted)),
+          child: Text(
+            '?',
+            style: TextStyle(fontSize: 28, color: AppColors.inkMuted),
+          ),
         ),
       ),
     );
@@ -340,10 +354,7 @@ class _CompletedOrderView extends StatelessWidget {
               child: FilledButton.icon(
                 onPressed: onRestart,
                 icon: const Icon(Icons.replay_rounded, size: 34),
-                label: const Text(
-                  'OTRA RONDA',
-                  style: TextStyle(fontSize: 22),
-                ),
+                label: const Text('OTRA RONDA', style: TextStyle(fontSize: 22)),
               ),
             ),
           ],

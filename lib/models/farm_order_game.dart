@@ -40,9 +40,8 @@ class FarmOrderGame {
   List<FarmOrderItem> get placedItems => List.unmodifiable(
         _correctOrder.where((item) => _placedIds.contains(item.id)),
       );
-  List<FarmOrderItem> get availableItems => List.unmodifiable(
-        _items.where((item) => !_placedIds.contains(item.id)),
-      );
+  List<FarmOrderItem> get availableItems =>
+      List.unmodifiable(_items.where((item) => !_placedIds.contains(item.id)));
   bool get isComplete => _placedIds.length == _items.length;
   int get placedCount => _placedIds.length;
   String? get nextExpectedId =>
@@ -71,7 +70,10 @@ class FarmOrderGame {
     final ids = items.map((item) => item.id).toSet();
     if (ids.length != items.length || items.any((item) => item.id.isEmpty)) {
       throw ArgumentError.value(
-          items, 'items', 'must have unique non-empty IDs');
+        items,
+        'items',
+        'must have unique non-empty IDs',
+      );
     }
     final ranks = items.map((item) => item.rank).toSet();
     if (ranks.length != items.length) {

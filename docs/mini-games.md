@@ -1,6 +1,7 @@
 # Minijuegos lógicos
 
-Esta iteración incluye las reglas puras y una UI base para dos minijuegos. Se
+Esta iteración incluye las reglas puras y una UI base para tres minijuegos,
+además del memorama principal. Se
 accede a ellos desde “Otros juegos” en la selección de niveles. No usan timers,
 backend ni dependencias nuevas.
 
@@ -34,3 +35,13 @@ Ambos modelos viven en `lib/models/` y no conocen Flutter, reproducción,
 almacenamiento ni navegación. Sus invariantes y transiciones están cubiertas en
 `test/models/sound_match_game_test.dart` y
 `test/models/farm_order_game_test.dart`.
+
+## ¿Cuál animal falta?
+
+`FindMissingGame` muestra un grupo de animales y ofrece una opción extra para
+que el niño identifique cuál no está. La respuesta incorrecta conserva la ronda
+y la correcta avanza sin vidas, cronómetro ni castigos.
+
+`FindMissingScreen` usa el mismo catálogo local y funciona sin audio. El cuarto
+modo jugable queda así disponible desde la selección: memorama, sonido, ordenar
+y animal faltante.

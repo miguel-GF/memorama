@@ -5,10 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:memo_granja/app/app_theme.dart';
 import 'package:memo_granja/controllers/game_controller.dart';
 import 'package:memo_granja/models/card_pair.dart';
+import 'package:memo_granja/models/child_profile.dart';
 import 'package:memo_granja/models/game_state.dart';
+import 'package:memo_granja/repositories/profile_repository.dart';
 import 'package:memo_granja/repositories/progress_repository.dart';
 import 'package:memo_granja/screens/celebration_overlay.dart';
 import 'package:memo_granja/services/audio_service.dart';
+import 'package:memo_granja/widgets/avatar_badge.dart';
 import 'package:memo_granja/widgets/memory_card_tile.dart';
 
 class GameScreen extends StatefulWidget {
@@ -16,6 +19,8 @@ class GameScreen extends StatefulWidget {
     required this.pairs,
     this.audioService,
     this.packId = 'farm',
+    this.profile,
+    this.profileRepository,
     this.progressRepository,
     this.random,
     super.key,
@@ -24,6 +29,8 @@ class GameScreen extends StatefulWidget {
   final List<CardPair> pairs;
   final CelebrationAudioService? audioService;
   final String packId;
+  final ChildProfile? profile;
+  final ProfileRepository? profileRepository;
   final ProgressRepository? progressRepository;
   final Random? random;
 
@@ -34,11 +41,13 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen> {
   late final GameController _game;
   late final ProgressRepository _progressRepository;
+  late final ProfileRepository _profileRepository;
 
   @override
   void initState() {
     super.initState();
     _progressRepository = widget.progressRepository ?? ProgressRepository();
+    _profileRepository = widget.profileRepository ?? ProfileRepository();
     _game = GameController(pairs: widget.pairs, random: widget.random)
       ..addListener(_refresh);
   }
@@ -79,6 +88,7 @@ class _GameScreenState extends State<GameScreen> {
           return CelebrationOverlay(
             pair: resolution.pair,
             audioService: widget.audioService,
+            profile: widget.profile,
           );
         },
       );
@@ -87,10 +97,18 @@ class _GameScreenState extends State<GameScreen> {
     }
     if (!mounted) return;
     if (_game.isComplete) {
-      await _progressRepository.markLevelCompleted(
-        packId: widget.packId,
-        pairCount: widget.pairs.length,
-      );
+      if (widget.profile == null) {
+        await _progressRepository.markLevelCompleted(
+          packId: widget.packId,
+          pairCount: widget.pairs.length,
+        );
+      } else {
+        await _profileRepository.markLevelCompleted(
+          profileId: widget.profile!.id,
+          packId: widget.packId,
+          pairCount: widget.pairs.length,
+        );
+      }
       if (!mounted) return;
       await showDialog<void>(
         context: context,
@@ -115,7 +133,15 @@ class _GameScreenState extends State<GameScreen> {
     final width = MediaQuery.sizeOf(context).width;
     final columns = width >= 700 ? 6 : 4;
     return Scaffold(
-      appBar: AppBar(title: const Text('Encuentra las parejas')),
+      appBar: AppBar(
+        leading: widget.profile == null
+            ? null
+            : Padding(
+                padding: const EdgeInsets.all(6),
+                child: AvatarBadge(identity: widget.profile!.avatar, size: 40),
+              ),
+        title: const Text('Encuentra las parejas'),
+      ),
       body: GridView.builder(
         padding: const EdgeInsets.all(AppSpacing.medium),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

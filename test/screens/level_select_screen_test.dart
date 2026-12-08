@@ -5,6 +5,7 @@ import 'package:memo_granja/models/card_pack.dart';
 import 'package:memo_granja/models/card_pair.dart';
 import 'package:memo_granja/repositories/pack_repository.dart';
 import 'package:memo_granja/screens/farm_order_screen.dart';
+import 'package:memo_granja/screens/find_missing_screen.dart';
 import 'package:memo_granja/screens/game_screen.dart';
 import 'package:memo_granja/screens/level_select_screen.dart';
 import 'package:memo_granja/screens/sound_match_screen.dart';
@@ -83,7 +84,8 @@ void main() {
     expect(find.textContaining('8 cartitas'), findsOneWidget);
   });
 
-  testWidgets('offers both minigames from the farm catalog', (tester) async {
+  testWidgets('offers all three minigames from the farm catalog',
+      (tester) async {
     final repository = _SuccessfulPackRepository();
     await tester.pumpWidget(_app(LevelSelectScreen(repository: repository)));
     await tester.pumpAndSettle();
@@ -100,6 +102,14 @@ void main() {
     await tester.tap(orderButton);
     await tester.pumpAndSettle();
     expect(find.byType(FarmOrderScreen), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    final missingButton = find.text('¿Cuál animal falta?');
+    await tester.ensureVisible(missingButton);
+    await tester.tap(missingButton);
+    await tester.pumpAndSettle();
+    expect(find.byType(FindMissingScreen), findsOneWidget);
   });
 }
 

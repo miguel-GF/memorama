@@ -96,9 +96,7 @@ class SoundMatchGame {
         ..shuffle(rng);
       final options = <String>[target, ...distractors.take(optionsPerRound - 1)]
         ..shuffle(rng);
-      generatedRounds.add(
-        SoundMatchRound(targetId: target, options: options),
-      );
+      generatedRounds.add(SoundMatchRound(targetId: target, options: options));
     }
     return SoundMatchGame(rounds: generatedRounds);
   }
